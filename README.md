@@ -1,73 +1,36 @@
-# React + TypeScript + Vite
+# pai314
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## セットアップ
 
-Currently, two official plugins are available:
+### 1. 前提条件
+- Claude Code または Codex-CLI がインストールされていること
+- Python 3.10以上
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 2. MANAGEMENTスキルのインストール
 
-## React Compiler
+以下のいずれかの方法でスキルをインストールする:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+#### 方法A: 自動インストール（推奨）
+エージェントを起動すると、ブートストラップISSUE「install-management-skills」が自動的に処理される。
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+#### 方法B: 手動インストール
+```bash
+cp -r MANAGEMENT/SKILLS/public/issue-creator ~/.agent/skills/
+cp -r MANAGEMENT/SKILLS/public/trial-creator ~/.agent/skills/
+cp -r MANAGEMENT/SKILLS/public/spawn-team ~/.agent/skills/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. エージェントの起動
 ```
+/spawn-team
+```
+でエージェントチームを起動する。
+
+### 4. ブートストラップISSUE
+初回起動時、以下のISSUEが用意されている:
+1. **install-management-skills** - スキルのインストール
+2. **configure-project-environment** - プロジェクト環境の設定（対話的）
+3. **identify-recurring-task-skills** - 定常タスクSKILLの特定（対話的）
+
+## ワークフロー概要
+MANAGEMENT/ROLE/WORKFLOW.md を参照。
