@@ -66,6 +66,15 @@
   box-shadow: var(--shadow-glow);
 }
 
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:focus-visible {
+  outline: 2px solid rgba(78, 205, 196, 0.7);
+  outline-offset: 2px;
+}
+
 .cardTop {
   display: flex;
   align-items: center;

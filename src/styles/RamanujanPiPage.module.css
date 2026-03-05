@@ -1,0 +1,24 @@
+.page {
+  min-height: 100vh;
+  padding-top: clamp(5.5rem, 11vw, 8rem);
+  padding-bottom: var(--space-12);
+  text-align: left;
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 3vw, var(--text-4xl));
+}
+
+.lead {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding-top: 6rem;
+  }
+}
