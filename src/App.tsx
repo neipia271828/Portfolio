@@ -7,6 +7,7 @@ import Articles from "./pages/Articles";
 import Links from "./pages/Links";
 import Article from "./pages/Article"
 import RamanujanPiPage from "./pages/RamanujanPiPage"
+import Minesweeper from "./pages/Minesweeper"
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Route path="/links" element={<Links />} />
         <Route path="/articles/:id" element={<Article />} />
         <Route path="/projects/ramanujan-pi" element={<RamanujanPiPage />} />
+        <Route path="/projects/minesweeper" element={<Minesweeper />} />
       </Routes>
     </BrowserRouter>
   )

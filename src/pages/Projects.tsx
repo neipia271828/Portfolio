@@ -40,6 +40,14 @@ const projects: Project[] = [
     highlights: ["Canvas", "Math", "Ramanujan", "Animation"],
     link: "/projects/ramanujan-pi",
   },
+  {
+    title: "Minesweeper",
+    label: "Game",
+    description:
+      "React + TypeScriptで実装したマインスイーパーゲーム。3段階の難易度選択、タイマー、旗立て機能を備えたクラシックなパズルゲームです。",
+    highlights: ["React", "TypeScript", "Game", "Interactive"],
+    link: "/projects/minesweeper",
+  },
 ]
 
 function Projects() {
@@ -53,7 +61,7 @@ function Projects() {
           <p className={styles.eyebrow}>Selected Work</p>
           <h2 className={styles.heading}>取り組んだプロジェクト</h2>
           <p className={styles.lead}>
-            これまでこのサイトの中で形にしてきたものを、現在は4件まとめて掲載しています。
+            これまでこのサイトの中で形にしてきたものを、現在は5件まとめて掲載しています。
           </p>
         </section>
 

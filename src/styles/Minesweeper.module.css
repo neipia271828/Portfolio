@@ -1,0 +1,195 @@
+.page {
+  min-height: 100vh;
+  padding-top: clamp(5.5rem, 11vw, 8rem);
+  padding-bottom: var(--space-12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.heading {
+  margin: 0 0 var(--space-2);
+  font-size: clamp(1.5rem, 3vw, var(--text-4xl));
+  text-align: center;
+}
+
+.lead {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  text-align: center;
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.difficultyBtn {
+  padding: var(--space-2) var(--space-4);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.difficultyBtn:hover {
+  border-color: var(--border-accent);
+  color: var(--text-accent);
+}
+
+.difficultyBtnActive {
+  composes: difficultyBtn;
+  background: var(--color-primary-700);
+  border-color: var(--border-accent);
+  color: var(--text-primary);
+}
+
+.statusBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+  min-width: 240px;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.mineCount {
+  min-width: 60px;
+  text-align: left;
+}
+
+.resetBtn {
+  padding: var(--space-1) var(--space-3);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  line-height: 1;
+}
+
+.resetBtn:hover {
+  border-color: var(--border-accent);
+}
+
+.timer {
+  min-width: 60px;
+  text-align: right;
+}
+
+.board {
+  display: inline-grid;
+  gap: 1px;
+  background: var(--border-subtle);
+  border: 2px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 2px;
+  box-shadow: var(--shadow-lg);
+}
+
+.cell {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-bold);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.cellHidden {
+  composes: cell;
+  background: var(--bg-elevated);
+}
+
+.cellHidden:hover {
+  background: var(--color-secondary-600);
+}
+
+.cellRevealed {
+  composes: cell;
+  background: var(--bg-surface);
+  cursor: default;
+}
+
+.cellMine {
+  composes: cell;
+  background: var(--color-error);
+  cursor: default;
+}
+
+.cellFlag {
+  composes: cell;
+  background: var(--bg-elevated);
+}
+
+.count1 { color: var(--color-primary-400); }
+.count2 { color: var(--color-success); }
+.count3 { color: var(--color-error); }
+.count4 { color: var(--color-accent-violet); }
+.count5 { color: var(--color-accent-coral); }
+.count6 { color: var(--color-primary-300); }
+.count7 { color: var(--text-primary); }
+.count8 { color: var(--text-tertiary); }
+
+.message {
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  text-align: center;
+}
+
+.messageWin {
+  composes: message;
+  color: var(--color-success);
+}
+
+.messageLose {
+  composes: message;
+  color: var(--color-error);
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding-top: 6rem;
+    padding-left: var(--space-2);
+    padding-right: var(--space-2);
+  }
+
+  .cell {
+    width: 28px;
+    height: 28px;
+    font-size: var(--text-xs);
+  }
+}
+
+@media (max-width: 520px) {
+  .cell {
+    width: 22px;
+    height: 22px;
+    font-size: 10px;
+  }
+}

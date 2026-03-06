@@ -25,4 +25,5 @@ dist-ssr
 
 # Project internal docs
 docs/
+MANAGEMENT/
 CLAUDE.md
