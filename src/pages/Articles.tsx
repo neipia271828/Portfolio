@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Header from "../components/Header";
 import ArticleCard from "../components/ArticleCard";
+import styles from "../styles/Articles.module.css";
 
 type ArticleMeta = {
     id: string;
@@ -21,17 +22,9 @@ function Articles() {
     return (
         <>
         <Header currentPage="Articles" />
-        <section style={{ maxWidth: 900, margin: "40px auto" }}>
+        <section className={styles.section}>
             <h2>記事一覧</h2>
-
-            <div
-            style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                gap: 24,
-                marginTop: 24
-            }}
-            >
+            <div className={styles.grid}>
             {articles.map(article => (
                 <ArticleCard key={article.id} {...article} />
             ))}

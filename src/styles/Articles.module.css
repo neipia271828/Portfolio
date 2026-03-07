@@ -1,0 +1,19 @@
+.section {
+    max-width: 900px;
+    margin: var(--space-8) auto;
+    padding: 0 var(--space-4);
+    text-align: left;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}

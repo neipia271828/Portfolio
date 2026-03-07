@@ -1,5 +1,5 @@
 .img {
-  width: 15vw;
+  width: clamp(6rem, 15vw, 12rem);
   border-radius: var(--radius-full);
   margin-top: var(--space-16);
 }

@@ -4,6 +4,7 @@ h2 {
 .text {
     justify-content: center;
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-5);
 }
 

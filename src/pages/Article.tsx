@@ -8,7 +8,7 @@ function Article() {
   if (!id) {
     return (
       <>
-        <Header currentPage="Articles" />
+        <Header currentPage="Articles" transparent />
         <p>記事IDが不正です</p>
       </>
     );
@@ -16,7 +16,7 @@ function Article() {
 
   return (
     <>
-      <Header currentPage="Articles" />
+      <Header currentPage="Articles" transparent />
       <ArticleView articleId={id} />
     </>
   );

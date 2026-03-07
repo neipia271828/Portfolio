@@ -1,17 +1,17 @@
+/* ── Base header ── */
+
 .header,
 .headerTransparent {
   position: fixed;
   width: 100vw;
-  height: 9vw;
+  height: var(--header-height);
   top: 0;
   left: 0;
   z-index: var(--z-sticky);
-
-  /* 中身の要素を横並びにする */
   display: flex;
-
-  /* ロゴ と ナビの中心線を揃える */
   align-items: center;
+  padding: 0 var(--space-4);
+  box-sizing: border-box;
 }
 
 .header {
@@ -19,42 +19,206 @@
 }
 
 .headerTransparent {
-  background-color: transparent;
+  background: rgba(15, 26, 46, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--transition-normal), opacity var(--transition-normal);
 }
+
+.headerTransparent.scrolled {
+  opacity: 0.3;
+}
+
+.headerTransparent.scrolled:hover {
+  opacity: 1;
+}
+
+/* ── Left: page title ── */
+
+.left {
+  flex-shrink: 0;
+  margin-right: var(--space-6);
+}
+
+.pageTitle {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: var(--font-bold);
+  line-height: 1;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* ── Center: desktop nav ── */
+
+.center {
+  flex: 1;
+}
+
+.center nav {
+  display: flex;
+  gap: var(--space-6);
+}
+
 .headerelement {
   display: flex;
   align-items: center;
-
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
+  white-space: nowrap;
 }
 
 .icons {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
   line-height: 1;
-
   padding: var(--space-1);
 }
 
-.left {
-  width: 20vw;
-  font-size: var(--text-xs);
-}
-
-.center {
-  font-size: var(--text-xl);
-}
-
-.center nav {
-  /* この２つはセット */
-  display: flex;
-  gap: 1.5vw;
-  /* この２つはセット */
-}
+/* ── Right: spacer ── */
 
 .right {
-  width: 20vw;
+  flex-shrink: 0;
+  width: var(--space-4);
+}
+
+/* ── Hamburger button (hidden on desktop) ── */
+
+.hamburger {
+  display: none;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburgerLine,
+.hamburgerLine::before,
+.hamburgerLine::after {
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.25rem;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.hamburgerLine {
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.hamburgerLine::before {
+  content: "";
+  top: -6px;
+  left: 0;
+  transform: none;
+}
+
+.hamburgerLine::after {
+  content: "";
+  top: 6px;
+  left: 0;
+  transform: none;
+}
+
+.hamburgerLine.hamburgerOpen {
+  background-color: transparent;
+}
+
+.hamburgerLine.hamburgerOpen::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.hamburgerLine.hamburgerOpen::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+/* ── Mobile overlay + nav ── */
+
+.mobileOverlay {
+  display: none;
+}
+
+.mobileNav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.mobileLink:hover {
+  background-color: var(--bg-elevated);
+  color: var(--color-primary-300);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+  .center {
+    display: none;
+  }
+
+  .right {
+    display: none;
+  }
+
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pageTitle {
+    font-size: var(--text-xl);
+  }
+
+  .mobileOverlay {
+    display: block;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: var(--z-overlay);
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn var(--transition-fast) ease;
+  }
+
+  .mobileNav {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-default);
+    padding: var(--space-4) var(--space-6);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

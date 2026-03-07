@@ -1,29 +1,153 @@
 .meSection {
     color: var(--text-secondary);
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
     background-color: var(--bg-surface);
-    padding-top: var(--space-6);
-    padding-bottom: var(--space-6);
+    padding: var(--space-6) var(--space-4);
     display: flow-root;
 }
 
-.careerSection {
-    /* 画面左端に寄せる */
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    text-align: left;
-    margin-top: 5%;
-    padding-left: 0.5%;
-}
+/* ── Section header ── */
 
 .sectionHead {
     text-align: left;
-    width: 100vw;
-    padding: 0.5vw;
-    padding-left: 1vw;
-    margin-left: calc(50% - 50vw);
+    padding: var(--space-2) var(--space-4);
     background-color: var(--bg-elevated);
+    margin-top: var(--space-8);
+}
+
+.sectionHead:first-of-type {
+    margin-top: var(--space-4);
+}
+
+.h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* ── About Me ── */
+
+.aboutSection {
+    padding: var(--space-6) var(--space-4);
+}
+
+.bio {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--text-secondary);
+    max-width: 48rem;
+    text-align: left;
+}
+
+/* ── Skills ── */
+
+.skillsSection {
+    padding: var(--space-6) var(--space-4);
+}
+
+.skillsGrid {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 36rem;
+    width: 100%;
+}
+
+.skillItem {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.skillHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.skillName {
+    font-size: var(--text-base);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+}
+
+.skillPercent {
+    font-size: var(--text-sm);
+    font-family: var(--font-mono);
+    color: var(--text-tertiary);
+}
+
+.skillBarBg {
+    height: 0.5rem;
+    border-radius: var(--radius-full);
+    background-color: var(--bg-elevated);
+    overflow: hidden;
+}
+
+.skillBarFill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: linear-gradient(
+        90deg,
+        var(--color-primary-500),
+        var(--color-primary-300)
+    );
+    transition: width 0.6s ease-out;
+}
+
+/* ── Interests ── */
+
+.interestsSection {
+    padding: var(--space-6) var(--space-4);
+}
+
+.interestsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-6);
+}
+
+.interestCard {
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    transition: border-color var(--transition-normal);
+}
+
+.interestCard:hover {
+    border-color: var(--color-primary-400);
+}
+
+.interestIcon {
+    display: inline-block;
+    font-size: var(--text-3xl);
+    font-family: var(--font-mono);
+    font-weight: var(--font-bold);
+    color: var(--color-primary-300);
+    margin-bottom: var(--space-3);
+}
+
+.interestTitle {
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin: 0 0 var(--space-2) 0;
+}
+
+.interestDesc {
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ── Career / Timeline ── */
+
+.careerSection {
+    text-align: left;
+    padding: var(--space-6) var(--space-4);
 }
 
 .timeline {
@@ -75,6 +199,7 @@
 .timelineDetails > li {
     position: relative;
     margin: 0.35rem 0;
+    color: var(--text-secondary);
 }
 
 .timelineDetails > li::before {
@@ -84,4 +209,20 @@
     top: 0.7em;
     width: 0.6rem;
     border-top: 2px solid var(--border-default);
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 768px) {
+    .interestsGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .bio {
+        font-size: var(--text-base);
+    }
+
+    .timeline {
+        font-size: var(--text-base);
+    }
 }
